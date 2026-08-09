@@ -1,0 +1,83 @@
+/*
+ * X Dark Grey
+ * Swaps X's "Lights Out" pure black (#000) for a softer dark grey,
+ * and lifts the surrounding surfaces/borders so contrast still reads well.
+ *
+ * Only applies when the user is on the black ("Lights Out") theme --
+ * the <html> element carries style="color-scheme: dark" plus a black
+ * background-color, so we key off our own root flag set by dark-grey.js.
+ */
+
+:root {
+  --xdg-bg: #1b1d1f;          /* page background                       */
+  --xdg-surface: #212427;     /* cards, modals, hover sheets           */
+  --xdg-surface-2: #2a2e31;   /* raised surfaces, inputs, hover states */
+  --xdg-border: #33383c;      /* dividers and borders                  */
+}
+
+/* ---------- base page background ---------- */
+
+html.xdg-on,
+html.xdg-on body,
+html.xdg-on #react-root,
+html.xdg-on #react-root > div,
+html.xdg-on #layers {
+  background-color: var(--xdg-bg) !important;
+}
+
+/* X paints most panels with inline rgb(0, 0, 0). Catch those generically. */
+html.xdg-on [style*="background-color: rgb(0, 0, 0)"],
+html.xdg-on [style*="background-color: rgba(0, 0, 0, 1)"] {
+  background-color: var(--xdg-bg) !important;
+}
+
+/* ---------- columns, timeline, composer ---------- */
+
+html.xdg-on [data-testid="primaryColumn"],
+html.xdg-on [data-testid="sidebarColumn"],
+html.xdg-on [data-testid="tweet"],
+html.xdg-on [data-testid="cellInnerDiv"],
+html.xdg-on [data-testid="toolBar"],
+html.xdg-on [data-testid="tweetButtonInline"] ~ div,
+html.xdg-on header[role="banner"],
+html.xdg-on nav[role="navigation"] {
+  background-color: transparent !important;
+}
+
+/* Sticky top bars use a translucent black; match the new grey. */
+html.xdg-on [style*="background-color: rgba(0, 0, 0, 0.65)"],
+html.xdg-on [style*="backdrop-filter"][style*="rgba(0, 0, 0"] {
+  background-color: rgba(27, 29, 31, 0.72) !important;
+}
+
+/* ---------- raised surfaces: modals, dropdowns, cards ---------- */
+
+html.xdg-on [data-testid="sheetDialog"],
+html.xdg-on [data-testid="Dropdown"],
+html.xdg-on [data-testid="HoverCard"],
+html.xdg-on [role="dialog"],
+html.xdg-on [role="menu"] {
+  background-color: var(--xdg-surface) !important;
+}
+
+/* Search field, DM composer, and other filled inputs. */
+html.xdg-on [data-testid="SearchBox_Search_Input_label"],
+html.xdg-on [data-testid="DMComposerTextInput"] {
+  background-color: var(--xdg-surface-2) !important;
+}
+
+/* ---------- borders / dividers ---------- */
+
+html.xdg-on [style*="border-color: rgb(47, 51, 54)"],
+html.xdg-on [style*="border-bottom-color: rgb(47, 51, 54)"],
+html.xdg-on [style*="border-top-color: rgb(47, 51, 54)"] {
+  border-color: var(--xdg-border) !important;
+}
+
+/* ---------- media viewer stays black (photos/video read better) ---------- */
+
+html.xdg-on [aria-modal="true"][role="dialog"] [data-testid="swipe-to-dismiss"],
+html.xdg-on [data-testid="videoPlayer"],
+html.xdg-on [data-testid="previewInterstitial"] {
+  background-color: #000 !important;
+}
